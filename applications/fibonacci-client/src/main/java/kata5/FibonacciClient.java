@@ -9,7 +9,7 @@ public class FibonacciClient {
     private static final String ADDRESS = "http://localhost:8080";
 
     static void showResponse(HttpResponse<String> response) {
-        if (response.statusCode() / 100 != 2) System.out.println("NGINX Response " + response.statusCode());
+        if (response.statusCode() / 100 != 2) System.out.println("NGINX response " + response.statusCode());
         else {
             String node = response.headers().firstValue("X-Node").orElse("unknown");
             System.out.println("Node: " + node + " | Body: " + response.body());
